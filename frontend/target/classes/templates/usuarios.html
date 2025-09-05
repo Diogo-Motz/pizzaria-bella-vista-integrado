@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - Pizzaria Bella Vista</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span>Pizzaria Bella Vista</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a th:href="@{/}" class="nav-link">
+                            <i class="fas fa-home"></i> Início
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/cardapio}" class="nav-link">
+                            <i class="fas fa-utensils"></i> Cardápio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/restaurantes}" class="nav-link">
+                            <i class="fas fa-store"></i> Restaurantes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/usuarios}" class="nav-link active">
+                            <i class="fas fa-users"></i> Usuários
+                        </a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1><i class="fas fa-users"></i> Nossos Clientes</h1>
+                <p>Conheça alguns dos nossos clientes fiéis que fazem parte da família Bella Vista!</p>
+            </div>
+        </section>
+
+        <!-- Users Section -->
+        <section class="users-section">
+            <div class="container">
+                <div class="users-grid" th:if="${users != null and !users.empty}">
+                    <div class="user-card" th:each="user : ${users}">
+                        <div class="user-avatar">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" 
+                                 th:alt="${user.name}">
+                        </div>
+                        <div class="user-info">
+                            <h3 th:text="${user.name}">Nome do Usuário</h3>
+                            <div class="user-details">
+                                <div class="detail-item" th:if="${user.email != null}">
+                                    <i class="fas fa-envelope"></i>
+                                    <span th:text="${user.email}">Email</span>
+                                </div>
+                                <div class="detail-item" th:if="${user.adress != null}">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span th:text="${user.adress}">Endereço</span>
+                                </div>
+                            </div>
+                            <div class="user-actions">
+                                <a th:href="@{/usuarios/{id}(id=${user.id})}" class="btn btn-primary">
+                                    <i class="fas fa-eye"></i> Ver Perfil
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state" th:if="${users == null}">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <p>Carregando usuários...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" th:if="${users != null and users.empty}">
+                    <div class="empty-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Nenhum Usuário Encontrado</h3>
+                    <p>Seja o primeiro a se cadastrar e fazer parte da família Bella Vista!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <div class="container">
+                <h2>Estatísticas dos Nossos Clientes</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number" th:text="${users != null ? users.size() : '0'}">0</div>
+                        <div class="stat-label">Clientes Cadastrados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-pizza-slice"></i>
+                        </div>
+                        <div class="stat-number">15.847</div>
+                        <div class="stat-label">Pizzas Entregues</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-number">4.8</div>
+                        <div class="stat-label">Avaliação Média</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfação</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="container">
+                <h2>O que nossos clientes dizem</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <i class="fas fa-quote-left"></i>
+                            <p>"A melhor pizza da cidade! Ingredientes frescos, massa perfeita e entrega sempre no prazo. Recomendo!"</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Maria Silva">
+                            <div>
+                                <h4>Maria Silva</h4>
+                                <span>Cliente há 2 anos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <i class="fas fa-quote-left"></i>
+                            <p>"Atendimento excepcional e pizzas deliciosas. A Bella Vista se tornou nossa pizzaria favorita!"</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="João Santos">
+                            <div>
+                                <h4>João Santos</h4>
+                                <span>Cliente há 1 ano</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <i class="fas fa-quote-left"></i>
+                            <p>"Qualidade impecável e preços justos. Sempre peço para as reuniões em família!"</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Ana Costa">
+                            <div>
+                                <h4>Ana Costa</h4>
+                                <span>Cliente há 3 anos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Section -->
+        <section class="join-section">
+            <div class="container">
+                <div class="join-content">
+                    <h2>Faça parte da família Bella Vista!</h2>
+                    <p>Cadastre-se e receba ofertas exclusivas, descontos especiais e seja o primeiro a saber sobre nossos novos sabores!</p>
+                    <div class="join-buttons">
+                        <a href="tel:+5511999999999" class="btn btn-primary">
+                            <i class="fas fa-phone"></i> Fazer Pedido
+                        </a>
+                        <a href="https://wa.me/5511999999999" class="btn btn-secondary" target="_blank">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3><i class="fas fa-pizza-slice"></i> Pizzaria Bella Vista</h3>
+                <p>A melhor pizza da cidade, feita com ingredientes frescos e muito amor!</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                <p><i class="fas fa-envelope"></i> contato@bellavista.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Rua das Pizzas, 123 - São Paulo</p>
+            </div>
+            <div class="footer-section">
+                <h4>Horário de Funcionamento</h4>
+                <p><i class="fas fa-clock"></i> Segunda a Domingo</p>
+                <p>18:00 às 23:30</p>
+            </div>
+            <div class="footer-section">
+                <h4>Redes Sociais</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Pizzaria Bella Vista. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
+

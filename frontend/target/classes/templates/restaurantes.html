@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurantes - Pizzaria Bella Vista</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span>Pizzaria Bella Vista</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a th:href="@{/}" class="nav-link">
+                            <i class="fas fa-home"></i> Início
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/cardapio}" class="nav-link">
+                            <i class="fas fa-utensils"></i> Cardápio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/restaurantes}" class="nav-link active">
+                            <i class="fas fa-store"></i> Restaurantes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/usuarios}" class="nav-link">
+                            <i class="fas fa-users"></i> Usuários
+                        </a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1><i class="fas fa-store"></i> Nossos Restaurantes</h1>
+                <p>Conheça todas as unidades da Pizzaria Bella Vista espalhadas pela cidade!</p>
+            </div>
+        </section>
+
+        <!-- Restaurants Section -->
+        <section class="restaurants-section">
+            <div class="container">
+                <div class="restaurants-grid" th:if="${restaurants != null and !restaurants.empty}">
+                    <div class="restaurant-card" th:each="restaurant : ${restaurants}">
+                        <div class="restaurant-image">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                                 th:alt="${restaurant.name}">
+                            <div class="restaurant-status open">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Aberto</span>
+                            </div>
+                        </div>
+                        <div class="restaurant-content">
+                            <h3 th:text="${restaurant.name}">Nome do Restaurante</h3>
+                            <div class="restaurant-info">
+                                <div class="info-item" th:if="${restaurant.address != null}">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span th:text="${restaurant.address}">Endereço</span>
+                                </div>
+                                <div class="info-item" th:if="${restaurant.category != null}">
+                                    <i class="fas fa-utensils"></i>
+                                    <span th:text="${restaurant.category}">Categoria</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-star"></i>
+                                    <span th:text="${restaurant.rating} + ' estrelas'">Avaliação</span>
+                                </div>
+                            </div>
+                            <div class="restaurant-actions">
+                                <a th:href="@{/restaurantes/{id}(id=${restaurant.id})}" class="btn btn-primary">
+                                    <i class="fas fa-eye"></i> Ver Detalhes
+                                </a>
+                                <a href="tel:+5511999999999" class="btn btn-secondary">
+                                    <i class="fas fa-phone"></i> Ligar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state" th:if="${restaurants == null}">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <p>Carregando restaurantes...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" th:if="${restaurants != null and restaurants.empty}">
+                    <div class="empty-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Nenhum Restaurante Encontrado</h3>
+                    <p>Estamos expandindo nossa rede. Em breve teremos mais unidades!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <h2>Por que escolher a Bella Vista?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3>Várias Localizações</h3>
+                        <p>Unidades estrategicamente localizadas para melhor atendê-lo em toda a cidade.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h3>Entrega Rápida</h3>
+                        <p>Entrega expressa em até 30 minutos para garantir que sua pizza chegue quentinha.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3>Qualidade Garantida</h3>
+                        <p>Padrão de qualidade rigoroso em todas as nossas unidades para sua satisfação.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Atendimento 5 Estrelas</h3>
+                        <p>Equipe treinada e dedicada para oferecer o melhor atendimento ao cliente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Quer abrir uma franquia?</h2>
+                    <p>Junte-se à família Bella Vista e faça parte do sucesso da melhor pizzaria da cidade!</p>
+                    <div class="cta-buttons">
+                        <a href="mailto:franquia@bellavista.com" class="btn btn-primary">
+                            <i class="fas fa-envelope"></i> Fale Conosco
+                        </a>
+                        <a href="tel:+5511999999999" class="btn btn-secondary">
+                            <i class="fas fa-phone"></i> Ligar Agora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3><i class="fas fa-pizza-slice"></i> Pizzaria Bella Vista</h3>
+                <p>A melhor pizza da cidade, feita com ingredientes frescos e muito amor!</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                <p><i class="fas fa-envelope"></i> contato@bellavista.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Rua das Pizzas, 123 - São Paulo</p>
+            </div>
+            <div class="footer-section">
+                <h4>Horário de Funcionamento</h4>
+                <p><i class="fas fa-clock"></i> Segunda a Domingo</p>
+                <p>18:00 às 23:30</p>
+            </div>
+            <div class="footer-section">
+                <h4>Redes Sociais</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Pizzaria Bella Vista. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
+

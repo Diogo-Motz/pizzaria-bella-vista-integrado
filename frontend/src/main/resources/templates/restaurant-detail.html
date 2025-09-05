@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${restaurant != null ? restaurant.name + ' - Pizzaria Bella Vista' : 'Detalhes do Restaurante - Pizzaria Bella Vista'}">Detalhes do Restaurante - Pizzaria Bella Vista</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span>Pizzaria Bella Vista</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a th:href="@{/}" class="nav-link">
+                            <i class="fas fa-home"></i> Início
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/cardapio}" class="nav-link">
+                            <i class="fas fa-utensils"></i> Cardápio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/restaurantes}" class="nav-link active">
+                            <i class="fas fa-store"></i> Restaurantes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/usuarios}" class="nav-link">
+                            <i class="fas fa-users"></i> Usuários
+                        </a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Breadcrumb -->
+        <section class="breadcrumb">
+            <div class="container">
+                <nav class="breadcrumb-nav">
+                    <a th:href="@{/}">Início</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <a th:href="@{/restaurantes}">Restaurantes</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span th:text="${restaurant != null ? restaurant.name : 'Detalhes do Restaurante'}">Detalhes do Restaurante</span>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Restaurant Detail Section -->
+        <section class="restaurant-detail" th:if="${restaurant != null}">
+            <div class="container">
+                <div class="restaurant-header">
+                    <div class="restaurant-image">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                             th:alt="${restaurant.name}">
+                        <div class="restaurant-status open">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Aberto Agora</span>
+                        </div>
+                    </div>
+                    <div class="restaurant-info">
+                        <h1 th:text="${restaurant.name}">Nome do Restaurante</h1>
+                        <div class="restaurant-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span th:text="${restaurant.rating} + ' estrelas'">Avaliação</span>
+                        </div>
+                        <div class="restaurant-description" th:if="${restaurant.category != null}">
+                            <p th:text="${restaurant.category}">Categoria do restaurante</p>
+                        </div>
+                        <div class="restaurant-actions">
+                            <a href="tel:+5511999999999" class="btn btn-primary">
+                                <i class="fas fa-phone"></i> Ligar Agora
+                            </a>
+                            <a th:href="@{/cardapio}" class="btn btn-secondary">
+                                <i class="fas fa-utensils"></i> Ver Cardápio
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="restaurant-details-grid">
+                    <div class="detail-section">
+                        <h3><i class="fas fa-info-circle"></i> Informações</h3>
+                        <div class="detail-list">
+                            <div class="detail-item" th:if="${restaurant.address != null}">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <strong>Endereço</strong>
+                                    <span th:text="${restaurant.address}">Endereço</span>
+                                </div>
+                            </div>
+                            <div class="detail-item" th:if="${restaurant.phone != null}">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <strong>Telefone</strong>
+                                    <span th:text="${restaurant.phone}">Telefone</span>
+                                </div>
+                            </div>
+                            <div class="detail-item" th:if="${restaurant.deliveryTime != null}">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong>Tempo de Entrega</strong>
+                                    <span th:text="${restaurant.deliveryTime} + ' minutos'">Tempo</span>
+                                </div>
+                            </div>
+                            <div class="detail-item" th:if="${restaurant.deliveryFee != null}">
+                                <i class="fas fa-truck"></i>
+                                <div>
+                                    <strong>Taxa de Entrega</strong>
+                                    <span th:text="'R$ ' + ${restaurant.deliveryFee}">Taxa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3><i class="fas fa-clock"></i> Horário de Funcionamento</h3>
+                        <div class="hours-list">
+                            <div class="hours-item">
+                                <span class="day">Segunda a Quinta</span>
+                                <span class="time">18:00 - 23:30</span>
+                            </div>
+                            <div class="hours-item">
+                                <span class="day">Sexta e Sábado</span>
+                                <span class="time">18:00 - 00:30</span>
+                            </div>
+                            <div class="hours-item">
+                                <span class="day">Domingo</span>
+                                <span class="time">18:00 - 23:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error State -->
+        <section class="error-state" th:if="${restaurant == null}">
+            <div class="container">
+                <div class="error-content">
+                    <div class="error-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2>Restaurante não encontrado</h2>
+                    <p>Desculpe, não conseguimos encontrar o restaurante que você está procurando.</p>
+                    <a th:href="@{/restaurantes}" class="btn btn-primary">
+                        <i class="fas fa-arrow-left"></i> Voltar aos Restaurantes
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section" th:if="${restaurant != null}">
+            <div class="container">
+                <h2>Localização</h2>
+                <div class="map-container">
+                    <img src="https://images.unsplash.com/photo-1577086664693-894d8405334a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Mapa da localização">
+                    <div class="map-overlay">
+                        <div class="map-info">
+                            <h4 th:text="${restaurant.name}">Nome do Restaurante</h4>
+                            <p th:text="${restaurant.address}">Endereço</p>
+                            <a href="#" class="btn btn-small">Ver no Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Items -->
+        <section class="popular-items" th:if="${restaurant != null}">
+            <div class="container">
+                <h2>Pratos Populares desta Unidade</h2>
+                <div class="items-grid">
+                    <div class="item-card">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Pizza Margherita">
+                        <h4>Pizza Margherita</h4>
+                        <span class="price">R$ 35,90</span>
+                    </div>
+                    <div class="item-card">
+                        <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Pizza Pepperoni">
+                        <h4>Pizza Pepperoni</h4>
+                        <span class="price">R$ 42,90</span>
+                    </div>
+                    <div class="item-card">
+                        <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Pizza Quattro Stagioni">
+                        <h4>Pizza Quattro Stagioni</h4>
+                        <span class="price">R$ 48,90</span>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a th:href="@{/cardapio}" class="btn btn-outline">Ver Cardápio Completo</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3><i class="fas fa-pizza-slice"></i> Pizzaria Bella Vista</h3>
+                <p>A melhor pizza da cidade, feita com ingredientes frescos e muito amor!</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                <p><i class="fas fa-envelope"></i> contato@bellavista.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Rua das Pizzas, 123 - São Paulo</p>
+            </div>
+            <div class="footer-section">
+                <h4>Horário de Funcionamento</h4>
+                <p><i class="fas fa-clock"></i> Segunda a Domingo</p>
+                <p>18:00 às 23:30</p>
+            </div>
+            <div class="footer-section">
+                <h4>Redes Sociais</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Pizzaria Bella Vista. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
+

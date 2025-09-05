@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${user != null ? user.name + ' - Pizzaria Bella Vista' : 'Perfil do Usuário - Pizzaria Bella Vista'}">Perfil do Usuário - Pizzaria Bella Vista</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span>Pizzaria Bella Vista</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a th:href="@{/}" class="nav-link">
+                            <i class="fas fa-home"></i> Início
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/cardapio}" class="nav-link">
+                            <i class="fas fa-utensils"></i> Cardápio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/restaurantes}" class="nav-link">
+                            <i class="fas fa-store"></i> Restaurantes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/usuarios}" class="nav-link active">
+                            <i class="fas fa-users"></i> Usuários
+                        </a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Breadcrumb -->
+        <section class="breadcrumb">
+            <div class="container">
+                <nav class="breadcrumb-nav">
+                    <a th:href="@{/}">Início</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <a th:href="@{/usuarios}">Usuários</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span th:text="${user != null ? user.name : 'Perfil do Usuário'}">Perfil do Usuário</span>
+                </nav>
+            </div>
+        </section>
+
+        <!-- User Profile Section -->
+        <section class="user-profile" th:if="${user != null}">
+            <div class="container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" 
+                             th:alt="${user.name}">
+                        <div class="profile-status online">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                    </div>
+                    <div class="profile-info">
+                        <h1 th:text="${user.name}">Nome do Usuário</h1>
+                        <p class="profile-subtitle">Cliente da Pizzaria Bella Vista</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>15</span>
+                                <label>Pedidos</label>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span>R$ 450</span>
+                                <label>Total Gasto</label>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                                <label>Avaliação</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <div class="profile-section">
+                        <h3><i class="fas fa-info-circle"></i> Informações Pessoais</h3>
+                        <div class="info-grid">
+                            <div class="info-item" th:if="${user.email != null}">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <strong>Email</strong>
+                                    <span th:text="${user.email}">Email</span>
+                                </div>
+                            </div>
+                            <div class="info-item" th:if="${user.adress != null}">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <strong>Endereço</strong>
+                                    <span th:text="${user.adress}">Endereço</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3><i class="fas fa-history"></i> Histórico de Pedidos</h3>
+                        <div class="orders-list">
+                            <div class="order-item">
+                                <div class="order-info">
+                                    <h4>Pizza Margherita Grande</h4>
+                                    <p>15 de Dezembro, 2024 - 19:30</p>
+                                </div>
+                                <div class="order-status delivered">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Entregue</span>
+                                </div>
+                                <div class="order-price">R$ 35,90</div>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-info">
+                                    <h4>Pizza Pepperoni Média + Refrigerante</h4>
+                                    <p>10 de Dezembro, 2024 - 20:15</p>
+                                </div>
+                                <div class="order-status delivered">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Entregue</span>
+                                </div>
+                                <div class="order-price">R$ 47,90</div>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-info">
+                                    <h4>Pizza Quattro Stagioni Grande</h4>
+                                    <p>5 de Dezembro, 2024 - 18:45</p>
+                                </div>
+                                <div class="order-status delivered">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Entregue</span>
+                                </div>
+                                <div class="order-price">R$ 48,90</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error State -->
+        <section class="error-state" th:if="${user == null}">
+            <div class="container">
+                <div class="error-content">
+                    <div class="error-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2>Usuário não encontrado</h2>
+                    <p>Desculpe, não conseguimos encontrar o usuário que você está procurando.</p>
+                    <a th:href="@{/usuarios}" class="btn btn-primary">
+                        <i class="fas fa-arrow-left"></i> Voltar aos Usuários
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendations -->
+        <section class="recommendations" th:if="${user != null}">
+            <div class="container">
+                <h2>Recomendações para você</h2>
+                <div class="recommendations-grid">
+                    <div class="recommendation-item">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Pizza Margherita">
+                        <div class="recommendation-info">
+                            <h4>Pizza Margherita</h4>
+                            <p>Baseado no seu histórico</p>
+                            <span class="price">R$ 35,90</span>
+                        </div>
+                    </div>
+                    <div class="recommendation-item">
+                        <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Pizza Pepperoni">
+                        <div class="recommendation-info">
+                            <h4>Pizza Pepperoni</h4>
+                            <p>Mais pedida por clientes similares</p>
+                            <span class="price">R$ 42,90</span>
+                        </div>
+                    </div>
+                    <div class="recommendation-item">
+                        <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Pizza Quattro Stagioni">
+                        <div class="recommendation-info">
+                            <h4>Pizza Quattro Stagioni</h4>
+                            <p>Novidade que você vai amar</p>
+                            <span class="price">R$ 48,90</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a th:href="@{/cardapio}" class="btn btn-primary">Ver Cardápio Completo</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3><i class="fas fa-pizza-slice"></i> Pizzaria Bella Vista</h3>
+                <p>A melhor pizza da cidade, feita com ingredientes frescos e muito amor!</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                <p><i class="fas fa-envelope"></i> contato@bellavista.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Rua das Pizzas, 123 - São Paulo</p>
+            </div>
+            <div class="footer-section">
+                <h4>Horário de Funcionamento</h4>
+                <p><i class="fas fa-clock"></i> Segunda a Domingo</p>
+                <p>18:00 às 23:30</p>
+            </div>
+            <div class="footer-section">
+                <h4>Redes Sociais</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Pizzaria Bella Vista. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
+

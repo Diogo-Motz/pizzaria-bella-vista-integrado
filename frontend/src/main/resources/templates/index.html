@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria Bella Vista - Início</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span>Pizzaria Bella Vista</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a th:href="@{/}" class="nav-link active">
+                            <i class="fas fa-home"></i> Início
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/cardapio}" class="nav-link">
+                            <i class="fas fa-utensils"></i> Cardápio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/restaurantes}" class="nav-link">
+                            <i class="fas fa-store"></i> Restaurantes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/usuarios}" class="nav-link">
+                            <i class="fas fa-users"></i> Usuários
+                        </a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Bem-vindo à Pizzaria Bella Vista</h1>
+                <p>A melhor pizza da cidade, feita com ingredientes frescos e muito amor!</p>
+                <div class="hero-buttons">
+                    <a th:href="@{/cardapio}" class="btn btn-primary">
+                        <i class="fas fa-utensils"></i> Ver Cardápio
+                    </a>
+                    <a href="tel:+5511999999999" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i> Fazer Pedido
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Pizza deliciosa">
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2>Por que escolher a Bella Vista?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Ingredientes Frescos</h3>
+                        <p>Utilizamos apenas ingredientes frescos e de alta qualidade em todas as nossas pizzas.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Entrega Rápida</h3>
+                        <p>Entregamos sua pizza quentinha em até 30 minutos, garantindo o sabor perfeito.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Feito com Amor</h3>
+                        <p>Cada pizza é preparada com carinho e dedicação pelos nossos pizzaiolos experientes.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Qualidade Premium</h3>
+                        <p>Massa artesanal, molho especial e queijos selecionados para uma experiência única.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Pizzas Section -->
+        <section class="popular-pizzas">
+            <div class="container">
+                <h2>Nossas Pizzas Mais Populares</h2>
+                <div class="pizza-grid">
+                    <div class="pizza-card">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Pizza Margherita">
+                        <div class="pizza-info">
+                            <h3>Margherita</h3>
+                            <p>Molho de tomate, mussarela, manjericão fresco e azeite extra virgem.</p>
+                            <span class="price">R$ 35,90</span>
+                        </div>
+                    </div>
+                    <div class="pizza-card">
+                        <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Pizza Pepperoni">
+                        <div class="pizza-info">
+                            <h3>Pepperoni</h3>
+                            <p>Molho de tomate, mussarela e fatias generosas de pepperoni.</p>
+                            <span class="price">R$ 42,90</span>
+                        </div>
+                    </div>
+                    <div class="pizza-card">
+                        <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Pizza Quattro Stagioni">
+                        <div class="pizza-info">
+                            <h3>Quattro Stagioni</h3>
+                            <p>Molho de tomate, mussarela, presunto, cogumelos, alcachofras e azeitonas.</p>
+                            <span class="price">R$ 48,90</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a th:href="@{/cardapio}" class="btn btn-primary">Ver Cardápio Completo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2>Entre em Contato</h2>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Telefone</h4>
+                                <p>(11) 99999-9999</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>contato@bellavista.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Endereço</h4>
+                                <p>Rua das Pizzas, 123<br>São Paulo - SP</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Horário</h4>
+                                <p>Segunda a Domingo<br>18:00 às 23:30</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-map">
+                        <img src="https://images.unsplash.com/photo-1577086664693-894d8405334a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Localização da pizzaria">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3><i class="fas fa-pizza-slice"></i> Pizzaria Bella Vista</h3>
+                <p>A melhor pizza da cidade, feita com ingredientes frescos e muito amor!</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                <p><i class="fas fa-envelope"></i> contato@bellavista.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Rua das Pizzas, 123 - São Paulo</p>
+            </div>
+            <div class="footer-section">
+                <h4>Horário de Funcionamento</h4>
+                <p><i class="fas fa-clock"></i> Segunda a Domingo</p>
+                <p>18:00 às 23:30</p>
+            </div>
+            <div class="footer-section">
+                <h4>Redes Sociais</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Pizzaria Bella Vista. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
+
